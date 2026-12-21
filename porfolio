@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaryaNusa Studio — Portofolio Bisnis & Katalog Produk</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        terracotta: {
+                            50: '#fdf6f3',
+                            100: '#f9e6de',
+                            500: '#c85a38',
+                            600: '#b34828',
+                            700: '#94381d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations & scrollbar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(6px);
+        }
+        /* Hide scrollbar for horizontal filter on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-700">
+
+    <!-- ========================================== -->
+    <!-- 1. NAVBAR RESPONSIF                        -->
+    <!-- ========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-stone-50/80 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand (Mudah Diganti) -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-stone-900 flex items-center justify-center text-white shadow-sm group-hover:bg-terracotta-600 transition-colors duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-stone-900 block leading-none">KaryaNusa</span>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-terracotta-600">Studio</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Beranda</a>
+                    <a href="#produk" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Produk</a>
+                    <a href="#tentang" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Tentang</a>
+                    <a href="#testimoni" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Testimoni</a>
+                    <a href="#kontak" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-terracotta-600 transition-all duration-300 shadow-sm hover:shadow-md">
+                        Hubungi Kami
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-stone-700 hover:bg-stone-200/70 transition-colors" aria-label="Buka Menu">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Beranda</a>
+                <a href="#produk" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Produk</a>
+                <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Tentang</a>
+                <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Testimoni</a>
+                <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-900">Kontak</a>
+                <div class="pt-3 px-2">
+                    <a href="#kontak" class="mobile-link w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-terracotta-600 transition-colors">
+                        Hubungi Kami
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO SECTION                            -->
+    <!-- ========================================== -->
+    <section id="beranda" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Kolom Teks -->
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta-50 border border-terracotta-100 text-terracotta-700 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                        Koleksi Musim Terbaru 2026 Telah Hadir
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-stone-900 leading-[1.12]">
+                        Karya Produk <span class="text-terracotta-600">Berkualitas</span> untuk Gaya Hidup Modern.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Kami merancang dan memproduksi kebutuhan ruang serta gaya hidup pilihan dengan material berkelanjutan, detail presisi, dan estetika abadi dari pengrajin lokal terbaik.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#produk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                            Lihat Produk
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/6281234567890?text=Halo%20KaryaNusa%20Studio,%20saya%20ingin%20berkonsultasi%20mengenai%20produk%20Anda." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-stone-800 border border-stone-300 text-sm font-semibold hover:border-terracotta-500 hover:text-terracotta-600 transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                            Konsultasi via WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Badge -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-medium text-stone-500">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-terracotta-600"></i>
+                            Garansi Kualitas
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="truck" class="w-4 h-4 text-terracotta-600"></i>
+                            Pengiriman Seluruh Indonesia
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-terracotta-600"></i>
+                            Material Pilihan
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Estetik -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-200/80 bg-stone-200 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.6]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Koleksi produk interior minimalis KaryaNusa Studio" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/900x700/e7e5e4/292524?text=KaryaNusa+Studio'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/60 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-stone-900">Desain Terbaik 2026</p>
+                                <p class="text-xs text-stone-500">4.9/5 dari 1.200+ ulasan pelanggan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Dekorasi Latar -->
+                    <div class="hidden sm:block -z-10 absolute -top-6 -right-6 w-48 h-48 rounded-full bg-terracotta-100/70 blur-3xl"></div>
+                    <div class="hidden sm:block -z-10 absolute -bottom-8 -left-8 w-56 h-56 rounded-full bg-stone-200/80 blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. PORTOFOLIO / KATALOG PRODUK             -->
+    <!-- ========================================== -->
+    <section id="produk" class="py-20 bg-white border-y border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Bagian -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Katalog Pilihan</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+                        Portofolio Produk Kami
+                    </h2>
+                    <p class="mt-3 text-stone-600 text-base">
+                        Jelajahi rangkaian produk unggulan yang dirancang untuk mempercantik ruang dan mendukung aktivitas Anda sehari-hari.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori Interaktif -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0" id="filter-container">
+                    <button data-filter="Semua" class="filter-btn active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-stone-900 text-white shadow-sm">
+                        Semua
+                    </button>
+                    <button data-filter="Produk Unggulan" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        Produk Unggulan
+                    </button>
+                    <button data-filter="Koleksi Baru" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        Koleksi Baru
+                    </button>
+                    <button data-filter="Edisi Terbatas" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-stone-100 text-stone-600 hover:bg-stone-200">
+                        Edisi Terbatas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Produk (Diisi via JavaScript) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Kartu produk akan dirender di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. KEUNGGULAN & TENTANG KAMI               -->
+    <!-- ========================================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Cerita Brand -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Tentang Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+                        Menghadirkan Nilai Estetika & Fungsi dalam Setiap Produk.
+                    </h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        Berdiri sejak tahun 2019, <strong>KaryaNusa Studio</strong> berkomitmen mengangkat kualitas produk lokal ke standar modern. Setiap item melewati proses kurasi bahan yang ketat dan pengerjaan detail oleh tim berpengalaman.
+                    </p>
+                    <p class="text-stone-600 leading-relaxed">
+                        Kami percaya bahwa produk yang baik bukan hanya indah dipandang, melainkan juga tahan lama dan memberikan kenyamanan nyata bagi penggunanya.
+                    </p>
+
+                    <!-- Statistik Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-stone-900">12K+</p>
+                            <p class="text-xs sm:text-sm text-stone-500 mt-1">Produk Terjual</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-stone-900">98%</p>
+                            <p class="text-xs sm:text-sm text-stone-500 mt-1">Pelanggan Puas</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-terracotta-600">2019</p>
+                            <p class="text-xs sm:text-sm text-stone-500 mt-1">Tahun Berdiri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kartu Keunggulan -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-5">
+                            <i data-lucide="leaf" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">Material Ramah Lingkungan</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Menggunakan bahan baku pilihan yang tersertifikasi, aman, dan mendukung keberlanjutan alam.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-5">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">Pengerjaan Presisi</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Setiap produk melewati inspeksi kualitas berlapis sebelum dikemas dan dikirim ke tangan Anda.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-5">
+                            <i data-lucide="palette" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">Desain Kustom Tersedia</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Melayani kebutuhan pesanan khusus untuk korporat, kafe, hotel, maupun hadiah spesial.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-5">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">Layanan Responsif</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Tim konsultasi kami siap membantu pemilihan produk terbaik sesuai kebutuhan dan anggaran Anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. TESTIMONI PELANGGAN                     -->
+    <!-- ========================================== -->
+    <section id="testimoni" class="py-20 bg-white border-t border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Ulasan Klien</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+                    Apa Kata Pelanggan Kami
+                </h2>
+                <p class="mt-3 text-stone-600 text-base">
+                    Kepercayaan dari ribuan pelanggan dan mitra bisnis menjadi motivasi kami untuk terus berkarya lebih baik.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Testimoni 1 -->
+                <div class="bg-stone-50 p-7 rounded-2xl border border-stone-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            "Kualitas finishing-nya benar-benar di luar ekspektasi. Sangat rapi, kokoh, dan warnanya persis seperti di foto katalog. Pengemasan juga ekstra aman sampai tujuan."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-stone-200/80">
+                        <div class="w-10 h-10 rounded-full bg-stone-800 text-white flex items-center justify-center font-bold text-sm">
+                            RD
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-900">Raka Darmawan</p>
+                            <p class="text-xs text-stone-500">Pemilik Kafe Kopi Senja, Bandung</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-stone-50 p-7 rounded-2xl border border-stone-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            "Tim KaryaNusa Studio sangat membantu saat kami memesan souvenir eksklusif untuk acara perusahaan. Respon cepat, hasil memuaskan, dan pengiriman tepat waktu."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-stone-200/80">
+                        <div class="w-10 h-10 rounded-full bg-terracotta-600 text-white flex items-center justify-center font-bold text-sm">
+                            NS
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-900">Nadia Salsabila</p>
+                            <p class="text-xs text-stone-500">Brand Manager, Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="bg-stone-50 p-7 rounded-2xl border border-stone-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm leading-relaxed">
+                            "Sudah dua kali repeat order di sini. Desainnya minimalis tapi berkelas, mudah dipadukan dengan interior rumah saya. Benar-benar sepadan dengan harganya!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-stone-200/80">
+                        <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
+                            AP
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-900">Andi Pratama</p>
+                            <p class="text-xs text-stone-500">Arsitek Interior, Surabaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. KONTAK LENGKAP                          -->
+    <!-- ========================================== -->
+    <section id="kontak" class="py-20 lg:py-28 bg-stone-900 text-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- Info Kontak -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Hubungi Kami</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                            Mari Wujudkan Kebutuhan Produk Anda.
+                        </h2>
+                        <p class="mt-4 text-stone-400 leading-relaxed">
+                            Punya pertanyaan seputar katalog, pemesanan grosir, atau ingin berkonsultasi mengenai desain kustom? Kirim pesan kepada kami sekarang.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-800 text-terracotta-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">WhatsApp</p>
+                                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="text-base font-semibold text-white hover:text-terracotta-400 transition-colors">
+                                    +62 812-3456-7890
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-800 text-terracotta-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Email</p>
+                                <a href="mailto:halo@karyanusastudio.id" class="text-base font-semibold text-white hover:text-terracotta-400 transition-colors">
+                                    halo@karyanusastudio.id
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-stone-800 text-terracotta-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Studio & Showroom</p>
+                                <p class="text-base font-medium text-stone-200">
+                                    Jl. Senopati Raya No. 48, Kebayoran Baru,<br>Jakarta Selatan 12110
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tautan Media Sosial -->
+                    <div class="pt-4">
+                        <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold mb-3">Ikuti Kami</p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-terracotta-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors" aria-label="Instagram">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-terracotta-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors" aria-label="Facebook">
+                                <i data-lucide="facebook" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-stone-800 hover:bg-terracotta-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors" aria-label="LinkedIn">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Pesan Interaktif -->
+                <div class="lg:col-span-7">
+                    <div class="bg-stone-800/70 p-7 sm:p-9 rounded-3xl border border-stone-700/80 shadow-xl">
+                        <h3 class="text-xl font-bold text-white mb-6">Kirim Pesan</h3>
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3.5 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Email / WhatsApp</label>
+                                    <input type="text" id="email" required placeholder="nama@email.com / 0812..." class="w-full px-4 py-3.5 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Keperluan</label>
+                                <select id="subject" class="w-full px-4 py-3.5 rounded-xl bg-stone-900 border border-stone-700 text-white text-sm focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-colors">
+                                    <option value="Pemesanan Produk">Pemesanan Produk Satuan</option>
+                                    <option value="Grosir / Korporat">Pemesanan Grosir / Korporat</option>
+                                    <option value="Desain Kustom">Konsultasi Desain Kustom</option>
+                                    <option value="Lainnya">Pertanyaan Lainnya</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Pesan Anda</label>
+                                <textarea id="message" rows="4" required placeholder="Tuliskan detail produk atau pertanyaan Anda di sini..." class="w-full px-4 py-3.5 rounded-xl bg-stone-900 border border-stone-700 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white text-sm font-bold transition-all duration-200 shadow-lg hover:shadow-terracotta-600/20">
+                                Kirim Pesan Sekarang
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="bg-stone-950 text-stone-400 py-10 border-t border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="text-white font-bold tracking-tight">KaryaNusa</span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-terracotta-500">Studio</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-left">
+                &copy; 2026 KaryaNusa Studio. Seluruh hak cipta dilindungi.
+            </p>
+            <div class="flex items-center gap-5 text-xs">
+                <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+                <a href="#produk" class="hover:text-white transition-colors">Produk</a>
+                <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL DETAIL PRODUK                        -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-stone-900/60 modal-backdrop">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col md:flex-row relative animate-fade-in-up">
+            <!-- Tombol Tutup -->
+            <button id="close-modal-btn" type="button" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-stone-100 text-stone-700 flex items-center justify-center shadow-md transition-colors" aria-label="Tutup Detail">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Gambar Produk -->
+            <div class="md:w-1/2 bg-stone-100 relative min-h-[240px] md:min-h-full">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <span id="modal-category" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-stone-800 text-xs font-semibold shadow-sm"></span>
+            </div>
+
+            <!-- Konten Detail -->
+            <div class="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-stone-900"></h3>
+                    <p id="modal-price" class="text-xl font-bold text-terracotta-600 mt-2"></p>
+                    <p id="modal-desc" class="text-sm text-stone-600 mt-4 leading-relaxed"></p>
+
+                    <div class="mt-6 pt-5 border-t border-stone-200">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Spesifikasi Produk</h4>
+                        <ul id="modal-specs" class="space-y-2 text-sm text-stone-700">
+                            <!-- Diisi via JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 flex flex-col gap-2.5">
+                    <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-stone-900 hover:bg-terracotta-600 text-white text-sm font-semibold transition-colors shadow-md">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Pesan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFIKASI SUKSES                    -->
+    <!-- ========================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-4 rounded-2xl bg-stone-900 text-white shadow-2xl border border-stone-700 max-w-sm animate-fade-in-up">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <p class="text-sm font-bold">Pesan Berhasil Terkirim!</p>
+            <p class="text-xs text-stone-400 mt-0.5">Tim KaryaNusa Studio akan segera menghubungi Anda.</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT INTERAKTIF                      -->
+    <!-- ========================================== -->
+    <script>
+        // Data Katalog Produk (Mudah diganti sesuai bisnis Anda)
+        const products = [
+            {
+                id: 1,
+                name: "Lampu Meja Arca",
+                category: "Produk Unggulan",
+                price: "Rp 485.000",
+                image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Lampu meja keramik dengan sentuhan hangat untuk ruang kerja atau kamar tidur minimalis.",
+                fullDesc: "Lampu Meja Arca menggabungkan kap kain linen alami dengan dasar keramik bertekstur matte buatan tangan. Memberikan pencahayaan hangat yang nyaman di mata.",
+                specs: [
+                    "Material: Keramik matte & kap linen alami",
+                    "Dimensi: Tinggi 38 cm × Diameter 22 cm",
+                    "Bohlam: LED E27 Warm White (termasuk)",
+                    "Garansi: 1 tahun kelistrikan"
+                ]
+            },
+            {
+                id: 2,
+                name: "Set Vas Terracotta Nara",
+                category: "Koleksi Baru",
+                price: "Rp 320.000",
+                image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Set 2 vas tanah liat bertekstur organik untuk mempercantik meja tamu maupun rak buku.",
+                fullDesc: "Dibentuk dan dibakar secara tradisional menggunakan tanah liat pilihan. Cocok untuk rangkaian bunga kering maupun dijadikan aksen dekoratif berdiri sendiri.",
+                specs: [
+                    "Isi Paket: 2 buah vas (ukuran M & L)",
+                    "Material: Tanah liat natural finishing matte",
+                    "Warna: Terracotta lembut & Cream pasir",
+                    "Perawatan: Cukup dilap kain kering"
+                ]
+            },
+            {
+                id: 3,
+                name: "Kursi Santai Svara",
+                category: "Edisi Terbatas",
+                price: "Rp 2.450.000",
+                image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Kursi aksen berbahan kayu jati solid dengan bantalan ergonomis berlapis kain tenun.",
+                fullDesc: "Edisi terbatas yang hanya diproduksi 50 unit per musim. Menggunakan rangka kayu jati solid perhutani dengan finishing natural oil yang menonjolkan serat kayu asli.",
+                specs: [
+                    "Material: Kayu jati solid & kain tenun premium",
+                    "Dimensi: 68 × 72 × 76 cm",
+                    "Beban Maksimal: Hingga 130 kg",
+                    "Status: Produksi terbatas bernomor seri"
+                ]
+            },
+            {
+                id: 4,
+                name: "Cangkir Kopi Bumi (Set 4)",
+                category: "Produk Unggulan",
+                price: "Rp 275.000",
+                image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Cangkir keramik stoneware tahan panas dengan desain pegangan yang nyaman digenggam.",
+                fullDesc: "Dirancang khusus bagi penikmat kopi dan teh. Material stoneware tebal membantu menjaga suhu minuman lebih lama tanpa membuat bagian luar terasa terlalu panas.",
+                specs: [
+                    "Isi Paket: 4 buah cangkir keramik",
+                    "Kapasitas: 240 ml per cangkir",
+                    "Material: Stoneware food-grade bebas timbal",
+                    "Keunggulan: Aman untuk microwave & dishwasher"
+                ]
+            },
+            {
+                id: 5,
+                name: "Cermin Dinding Lengkung",
+                category: "Koleksi Baru",
+                price: "Rp 690.000",
+                image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Cermin berbingkai tipis dengan lengkungan modern yang memberi kesan ruangan lebih luas.",
+                fullDesc: "Cermin kualitas tinggi tanpa distorsi dengan bingkai aluminium finishing powder coating tahan karat. Dilengkapi sistem pengait belakang yang kokoh dan mudah dipasang.",
+                specs: [
+                    "Dimensi: 50 × 120 cm (ketebalan kaca 5mm)",
+                    "Bingkai: Aluminium anti-karat hitam matte",
+                    "Pemasangan: Bracket & sekrup termasuk",
+                    "Pengemasan: Peti kayu aman kirim luar kota"
+                ]
+            },
+            {
+                id: 6,
+                name: "Diffuser Aroma Rimba",
+                category: "Edisi Terbatas",
+                price: "Rp 210.000",
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Pengharum ruangan alami dengan perpaduan aroma kayu cendana, serai, dan eucalyptus.",
+                fullDesc: "Dibuat dari minyak esensial murni tanpa bahan kimia berbahaya. Menghadirkan suasana tenang dan menyegarkan seperti di tengah alam pegunungan.",
+                specs: [
+                    "Volume: 150 ml (tahan hingga 60 hari)",
+                    "Aroma: Sandalwood, Lemongrass & Eucalyptus",
+                    "Kelengkapan: 6 batang reed fiber premium",
+                    "Kemasan: Botol kaca amber & box eksklusif"
+                ]
+            }
+        ];
+
+        // Render Kartu Produk
+        const productGrid = document.getElementById('product-grid');
+
+        function renderProducts(filter = 'Semua') {
+            productGrid.innerHTML = '';
+            const filtered = filter === 'Semua' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = 'group bg-stone-50 rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col animate-fade-in-up';
+                card.style.animationDelay = `${index * 60}ms`;
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/600x450/e7e5e4/292524?text=${encodeURIComponent(product.name)}'"
+                        >
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-stone-800 text-xs font-semibold shadow-sm">
+                            ${product.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1 justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-lg font-bold text-stone-900 group-hover:text-terracotta-600 transition-colors">${product.name}</h3>
+                            </div>
+                            <p class="text-base font-extrabold text-terracotta-600 mt-1">${product.price}</p>
+                            <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">${product.shortDesc}</p>
+                        </div>
+                        <button 
+                            type="button" 
+                            onclick="openModal(${product.id})" 
+                            class="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-stone-300 text-stone-800 text-sm font-semibold hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all duration-200"
+                        >
+                            Lihat Detail
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+
+            // Re-inisialisasi ikon Lucide pada elemen baru
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Filter Kategori Interaktif
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Hapus class aktif dari semua tombol
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-stone-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-stone-100', 'text-stone-600');
+                });
+                // Tambahkan class aktif ke tombol yang diklik
+                btn.classList.remove('bg-stone-100', 'text-stone-600');
+                btn.classList.add('bg-stone-900', 'text-white', 'shadow-sm');
+
+                const category = btn.getAttribute('data-filter');
+                renderProducts(category);
+            });
+        });
+
+        // Logika Modal Detail Produk
+        const modal = document.getElementById('product-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-img').alt = product.name;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = product.price;
+            document.getElementById('modal-desc').textContent = product.fullDesc;
+
+            const specsList = document.getElementById('modal-specs');
+            specsList.innerHTML = product.specs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-terracotta-600 shrink-0 mt-0.5"></i>
+                    <span>${spec}</span>
+                </li>
+            `).join('');
+
+            const waMessage = encodeURIComponent(`Halo KaryaNusa Studio, saya tertarik untuk memesan produk "${product.name}" (${product.price}). Apakah stoknya masih tersedia?`);
+            document.getElementById('modal-wa-link').href = `https://wa.me/6281234567890?text=${waMessage}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Formulir Kontak & Notifikasi Toast
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+
+            // Tampilkan toast sukses
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4500);
+        });
+
+        // Inisialisasi Awal
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('Semua');
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
